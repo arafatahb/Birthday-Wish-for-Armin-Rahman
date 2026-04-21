@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Armin!</title>
+    <style>
+        :root {
+            --primary-purple: #6a0dad;
+            --light-purple: #e0b0ff;
+            --accent-pink: #ff69b4;
+            --gold: #ffd700;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(circle, #2e0854 0%, #000000 100%);
+            color: white;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .page {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 80%;
+            max-width: 600px;
+            animation: fadeIn 1.5s ease-in-out;
+            padding: 30px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 0 30px rgba(106, 13, 173, 0.5);
+        }
+
+        .active { display: flex; }
+
+        /* Password Styling */
+        .pw-input {
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            margin: 15px 0;
+            width: 200px;
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        h1 { font-size: 3rem; color: var(--light-purple); text-shadow: 0 0 20px var(--primary-purple); margin-bottom: 1rem; }
+        p { font-size: 1.1rem; line-height: 1.6; color: #f0f0f0; }
+        h2 { color: var(--accent-pink); font-style: italic; }
+
+        .btn {
+            margin-top: 30px;
+            padding: 12px 35px;
+            font-size: 1.1rem;
+            background: var(--primary-purple);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        /* Buttons on pages are hidden initially for effect, except the password button */
+        .page .btn { display: none; }
+        #password-page .btn { display: inline-block; }
+
+        .btn:hover { background: var(--accent-pink); transform: scale(1.1); }
+
+        #cake-container { 
+            position: relative; 
+            width: 300px; 
+            height: 380px; 
+            cursor: crosshair; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 20px;
+        }
+        
+        .cake { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        }
+
+        #scratch-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            border-radius: 15px;
+            touch-action: none;
+        }
+
+        .balloon {
+            position: absolute;
+            width: 50px;
+            height: 70px;
+            border-radius: 50%;
+            bottom: -100px;
+            animation: float 6s infinite ease-in;
+            opacity: 0.7;
+            z-index: -1;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-120vh) rotate(20deg); opacity: 0; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="birthdaySong" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-17.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="page active" id="password-page">
+        <h1>Welcome</h1>
+        <p>Please enter the password to continue</p>
+        <input type="password" id="pwField" class="pw-input" placeholder="Enter Password...">
+        <button class="btn" onclick="checkPassword()">Unlock</button>
+        <p id="error-msg" style="color: #ff4d4d; font-size: 0.9rem; margin-top: 10px;"></p>
+    </div>
+
+    <div class="page" id="page1">
+        <h1>Happy Birthday Armin🎂</h1>
+        <button class="btn" onclick="nextPage(1)">Next</button>
+    </div>
+
+    <div class="page" id="page2">
+        <p>Wishing you the happiest of birthdays, Armin! May your day be overflowing with as much joy, laughter, and love as you bring into the world. ✨</p>
+        <button class="btn" onclick="nextPage(2)">Next</button>
+    </div>
+
+    <div class="page" id="page3">
+        <h2>To Our Friendship 🥂</h2>
+        <p>You aren't just a best friend; you're a part of my story that I'll always cherish. Thank you for being the person I could always count on. ♾️</p>
+        <button class="btn" onclick="nextPage(3)">Next</button>
+    </div>
+
+    <div class="page" id="page4">
+        <h2>Your Beauty 🌸</h2>
+        <p>Your smile has a way of lighting up everything around you. Never forget how much beauty you bring into this world just by being yourself. 🌟</p>
+        <button class="btn" onclick="nextPage(4)">Next</button>
+    </div>
+
+    <div class="page" id="page5">
+        <p>May every dream you've been chasing finally catch up to you. The world is yours for the taking! 🌈</p>
+        <button class="btn" onclick="nextPage(5)">Next</button>
+    </div>
+
+    <div class="page" id="page6">
+        <p>I wish you a life full of strength, peace, and vibrant health. Take care of yourself always. 💖</p>
+        <button class="btn" onclick="nextPage(6)">Next</button>
+    </div>
+
+    <div class="page" id="page7">
+        <p>Enjoy every second of your special day! Sending you a huge hug. Have the best one! 🎈✨</p>
+        <button class="btn" onclick="nextPage(7)">Next</button>
+    </div>
+
+    <div class="page" id="page8">
+        <h2 style="margin-bottom: 10px;">Happy Birthday Armin 🎀</h2>
+        <p>Scratch to reveal your surprise!</p>
+        <div id="cake-container">
+            <img src="https://lh3.googleusercontent.com/d/1jqFOpHs1nq-5xHriBSMDolNoa9YmIu1x" class="cake" alt="Birthday Image">
+            <canvas id="scratch-canvas" width="300" height="380"></canvas>
+        </div>
+    </div>
+
+    <script>
+        // Password Verification logic
+        function checkPassword() {
+            const pw = document.getElementById('pwField').value;
+            const errorMsg = document.getElementById('error-msg');
+            
+            if (pw === "Arafat") {
+                document.getElementById('password-page').classList.remove('active');
+                document.getElementById('page1').classList.add('active');
+                showButton(1);
+            } else {
+                errorMsg.innerText = "Incorrect password. Try again!";
+            }
+        }
+
+        // Allow pressing "Enter" key to submit password
+        document.getElementById('pwField').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                checkPassword();
+            }
+        });
+
+        function showButton(pageNum) {
+            setTimeout(() => {
+                const btn = document.querySelector(`#page${pageNum} .btn`);
+                if(btn) btn.style.display = 'block';
+            }, 2000); 
+        }
+
+        function nextPage(current) {
+            document.getElementById(`page${current}`).classList.remove('active');
+            const next = current + 1;
+            const nextPageEl = document.getElementById(`page${next}`);
+            nextPageEl.classList.add('active');
+            
+            if (next === 8) {
+                initScratchCard();
+                const audio = document.getElementById('birthdaySong');
+                audio.play().catch(e => console.log("Audio play blocked by browser"));
+            } else {
+                showButton(next);
+            }
+        }
+
+        function createBalloon() {
+            const balloon = document.createElement('div');
+            balloon.className = 'balloon';
+            balloon.style.left = Math.random() * 100 + 'vw';
+            balloon.style.backgroundColor = ['#6a0dad', '#e0b0ff', '#ff69b4'][Math.floor(Math.random()*3)];
+            document.body.appendChild(balloon);
+            setTimeout(() => balloon.remove(), 6000);
+        }
+        setInterval(createBalloon, 700);
+
+        function initScratchCard() {
+            const canvas = document.getElementById('scratch-canvas');
+            const ctx = canvas.getContext('2d');
+            
+            ctx.fillStyle = '#4b0082';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.font = "bold 20px Arial";
+            ctx.fillStyle = "white";
+            ctx.textAlign = "center";
+            ctx.fillText("Scratch to Reveal!", 150, 190);
+
+            let isDrawing = false;
+
+            function scratch(e) {
+                if (!isDrawing) return;
+                const rect = canvas.getBoundingClientRect();
+                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                const x = clientX - rect.left;
+                const y = clientY - rect.top;
+                
+                ctx.globalCompositeOperation = 'destination-out';
+                ctx.beginPath();
+                ctx.arc(x, y, 30, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            canvas.addEventListener('mousedown', () => isDrawing = true);
+            canvas.addEventListener('touchstart', (e) => { isDrawing = true; });
+            window.addEventListener('mouseup', () => isDrawing = false);
+            window.addEventListener('touchend', () => isDrawing = false);
+            canvas.addEventListener('mousemove', scratch);
+            canvas.addEventListener('touchmove', scratch);
+        }
+    </script>
+</body>
+</html>
+
